@@ -152,8 +152,8 @@ def main():
            fill=NAVY, width=2)
     rule(d, M, 108, CW, width=4)
     rule(d, M, 114, CW, color=RED, width=2)
-    d.text((M, 122), "The day's world news, in one picture  \u00b7  Every story below "
-           "was reported on 27 November 2026",
+    d.text((M, 122), "The day's world news, in one picture  \u00b7  Reported on "
+           "27 November 2026; some events late on 26 November",
            font=font(SANS_SB, 15), fill=MUTED)
 
     # ---------- Lead row: EU (left) + Zelenskyy (right) ----------
@@ -213,16 +213,16 @@ def main():
          "\u2014 the 15th vessel disabled since the blockade began in the "
          "spring. Iran claims it retook two seized tankers; unconfirmed.",
          font(SANS, 14), gw - 40)
-    # Lebanon
+    # USAF Cloud One breach
     lx, lw = M + 612, 356
     d.rectangle([lx, mid, lx + lw, mid + mid_h], fill=CARD,
                 outline=INK, width=2)
-    kicker(d, lx + 18, mid + 14, "BEIRUT  \u00b7  LEBANON")
+    kicker(d, lx + 18, mid + 14, "WASHINGTON  \u00b7  CYBER", color=NAVY)
     headline(d, lx + 18, mid + 40,
-             "Bid to keep UN peacekeepers in Lebanon", lw - 36, size=21)
+             "Hackers breach US Air Force cloud platform", lw - 36, size=21)
     para(d, lx + 18, mid + 104,
-         "PM Nawaf Salam tells AP that France is drafting a plan to extend "
-         "UNIFIL's roles after its mandate expires at year's end.",
+         "Reuters reports intruders reached the control plane of Cloud One, "
+         "the Air Force's flagship cloud system. Who did it is unknown.",
          font(SANS, 14), lw - 36)
 
     # ---------- Grid: 6 cards, 3 x 2 ----------
@@ -234,7 +234,7 @@ def main():
          "October's gap widened $14.4bn as imports hit a record $365.3bn, "
          "the Census Bureau said on Friday."),
         ("LONDON  \u00b7  CYBER", NAVY,
-         "UK benefits system taken offline",
+         "UK benefits services hit by cyber incident",
          "The DWP calls it a \u201cserious cyber incident\u201d. Payments are "
          "unaffected; the NCSC is investigating."),
         ("TECH  \u00b7  CHIPS", TEAL,
@@ -250,10 +250,11 @@ def main():
          "Mexico protests DEA tip line",
          "Mexico files a formal complaint over a US hotline asking Mexicans "
          "to report traffickers and officials."),
-        ("GAZA  \u00b7  CEASEFIRE", TEAL,
-         "Israel warns of new Gaza offensive",
-         "Defence minister Katz warns up to 1m people could be moved "
-         "south if Hamas will not disarm, putting the ceasefire at risk."),
+        ("GULF  \u00b7  ESCALATION", RED,
+         "Gulf war widens: Kuwait hit, Saudi refinery struck",
+         "Kuwait and Italy blame Iran; Tehran denies it. Houthis blamed "
+         "for a projectile that hit Aramco's Jazan refinery. "
+         "Brent near $97."),
     ]
     for i, (kick, col, head, body) in enumerate(cards):
         cx = M + (i % 3) * (cw + gap)
@@ -270,8 +271,9 @@ def main():
     ay = gy0 + 2 * ch + gap + 16  # 918
     d.rectangle([M, ay, W - M, ay + 40], fill=INK)
     d.text((M + 14, ay + 11),
-           "ALSO:  Pakistan & Turkey back Saudi Arabia  \u00b7  S&P 500 +1.6%, "
-           "best week in over a year  \u00b7  Black Friday shoppers turn out",
+           "ALSO:  Pakistan & Turkey back Saudi Arabia  \u00b7  France drafts "
+           "plan to extend UNIFIL in Lebanon  \u00b7  S&P 500 +1.6%, "
+           "best week in a year",
            font=font(SANS_B, 13), fill=(255, 255, 255))
 
     # ---------- Footer ----------
@@ -282,8 +284,8 @@ def main():
            "\u00b7  The Times  \u00b7  US Census Bureau",
            font=font(SANS, 13), fill=MUTED)
     d.text((M, fy + 26),
-           "All stories above happened or were first reported on Friday "
-           "27 November 2026. Figures as reported that day.",
+           "Reported on 27 November 2026; some events late on "
+           "26 November. Figures as reported that day.",
            font=font(SANS, 13), fill=MUTED)
     d.text((W - M - 190, fy + 8), "27 NOVEMBER 2026",
            font=font(SANS_B, 13), fill=RED)
